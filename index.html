@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="es" style="--color-primario: #407dbf; --color-acento: #1dd35d;"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Santa Marta Inmobiliaria</title>
+
+<!-- ============================================================
+     BLOQUE DE DATOS: aquí viven todos los textos y productos.
+     Este bloque se lee al cargar la página y se vuelve a escribir
+     cada vez que el dueño guarda cambios en el modo edición.
+     ============================================================ -->
+<script id="datos" type="application/json">{
+  "negocio": {
+    "nombre": "Santa Marta Inmobiliaria",
+    "eslogan": "Vive frente al mar, vive en Santa Marta",
+    "descripcion": "Venta de proyectos, apartamentos y cabañas en primera, segunda y tercera línea de mar y naturaleza en Santa Marta.",
+    "emoji": "🏢",
+    "ciudad": "Santa Marta",
+    "whatsapp": "573146298632",
+    "instagram": "",
+    "correo": "santamartainmobiliaria@gmail.com",
+    "colorPrimario": "#407dbf",
+    "colorAcento": "#1dd35d"
+  },
+  "productos": [
+    {
+      "id": "p1",
+      "nombre": "Apartamento Primera Línea de Mar",
+      "precio": "$2.500.000.000",
+      "descripcion": "Vista directa al mar, acabados de lujo, 3 habitaciones.",
+      "imagen": "🏖️",
+      "categoria": "Primera línea"
+    },
+    {
+      "id": "p2",
+      "nombre": "Apartamento Segunda Línea",
+      "precio": "Precio a consultar",
+      "descripcion": "Cerca de la playa, amplios balcones y zonas comunes.",
+      "imagen": "🏙️",
+      "categoria": "Segunda línea"
+    },
+    {
+      "id": "p3",
+      "nombre": "Cabaña en la Naturaleza",
+      "precio": "Precio a consultar",
+      "descripcion": "Rodeada de naturaleza, ideal para descanso, cerca de ríos y montañas.",
+      "imagen": "🌿",
+      "categoria": "Naturaleza"
+    },
+    {
+      "id": "p1785618141481470",
+      "nombre": "cabañas",
+      "precio": "paradaise cierra nevada",
+      "descripcion": "",
+      "imagen": "🏠",
+      "categoria": ""
+    }
+  ]
+}</script>
+
+<style>
+  /* ===== Variables de color (se actualizan según los datos) ===== */
+  :root{
+    --color-primario: #0B4F6C;
+    --color-acento: #1D8CD1;
+    --color-fondo: #F7FAFC;
+    --color-tarjeta: #FFFFFF;
+    --color-texto: #1A2B33;
+    --color-texto-suave: #5B6B73;
+    --whatsapp-verde: #25D366;
+    --radio: 16px;
+    --sombra: 0 4px 16px rgba(11,79,108,0.10);
+  }
+
+  *{ box-sizing: border-box; }
+  html,body{ margin:0; padding:0; }
+  body{
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--color-fondo);
+    color: var(--color-texto);
+    line-height: 1.5;
+    padding-bottom: 60px;
+  }
+
+  h1,h2,h3{ font-weight: 800; letter-spacing: -0.02em; }
+
+  /* ===== Encabezado ===== */
+  header.hero{
+    background: linear-gradient(135deg, var(--color-primario), var(--color-acento));
+    color: #fff;
+    padding: 48px 20px 40px;
+    text-align: center;
+    border-radius: 0 0 32px 32px;
+  }
+  header.hero .logo-emoji{ font-size: 52px; }
+  header.hero h1{ font-size: 28px; margin: 8px 0 4px; }
+  header.hero p.eslogan{ font-size: 16px; opacity: 0.95; margin: 0; }
+
+  /* ===== Sección "sobre" ===== */
+  section.sobre{
+    max-width: 720px;
+    margin: 28px auto;
+    padding: 0 20px;
+    text-align: center;
+  }
+  section.sobre p{ color: var(--color-texto-suave); font-size: 15px; }
+
+  /* ===== Catálogo ===== */
+  section.catalogo{
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 10px 16px 20px;
+  }
+  section.catalogo h2{
+    text-align:center;
+    color: var(--color-primario);
+    margin-bottom: 18px;
+  }
+  .grid-productos{
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  @media (min-width: 640px){
+    .grid-productos{ grid-template-columns: 1fr 1fr; }
+  }
+  @media (min-width: 960px){
+    .grid-productos{ grid-template-columns: 1fr 1fr 1fr; }
+  }
+
+  .tarjeta{
+    background: var(--color-tarjeta);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+    padding: 20px;
+    display:flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: transform .2s ease, box-shadow .2s ease;
+    position: relative;
+  }
+  .tarjeta:hover{ transform: translateY(-3px); box-shadow: 0 8px 24px rgba(11,79,108,0.16); }
+
+  .tarjeta .img-producto{
+    font-size: 48px;
+    text-align:center;
+    background: var(--color-fondo);
+    border-radius: 12px;
+    padding: 18px 0;
+  }
+  .tarjeta .img-producto img{
+    max-width: 100%;
+    max-height: 140px;
+    border-radius: 8px;
+    object-fit: cover;
+  }
+  .tarjeta .categoria{
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    color: var(--color-acento);
+    font-weight: 700;
+  }
+  .tarjeta h3{ margin: 0; font-size: 18px; color: var(--color-texto); }
+  .tarjeta .precio{ font-weight: 800; color: var(--color-primario); font-size: 17px; }
+  .tarjeta .desc{ color: var(--color-texto-suave); font-size: 14px; flex-grow:1; }
+
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    padding: 12px 18px;
+    border-radius: 999px;
+    border:none;
+    font-size: 15px;
+    font-weight: 700;
+    cursor:pointer;
+    text-decoration:none;
+    transition: filter .15s ease, transform .1s ease;
+  }
+  .btn:active{ transform: scale(0.97); }
+  .btn-whatsapp{ background: var(--whatsapp-verde); color:#fff; }
+  .btn-whatsapp:hover{ filter: brightness(1.05); }
+  .btn-primario{ background: var(--color-primario); color:#fff; }
+  .btn-secundario{ background: #fff; color: var(--color-primario); border: 2px solid var(--color-primario); }
+  .btn-peligro{ background:#fff; color:#C0392B; border: 2px solid #C0392B; }
+  .btn-chico{ padding: 8px 14px; font-size: 13px; }
+  .btn:disabled{ opacity:.5; cursor:not-allowed; }
+
+  /* ===== Contacto ===== */
+  section.contacto{
+    max-width: 720px;
+    margin: 30px auto;
+    padding: 24px 20px;
+    text-align:center;
+    background: var(--color-tarjeta);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+  }
+  section.contacto h2{ color: var(--color-primario); margin-top:0; }
+  .fila-contacto{
+    display:flex;
+    flex-wrap: wrap;
+    justify-content:center;
+    gap: 12px;
+    margin-top: 14px;
+  }
+
+  footer{
+    text-align:center;
+    color: var(--color-texto-suave);
+    font-size: 13px;
+    padding: 24px 20px 8px;
+  }
+
+  /* =========================================================
+     PANEL DE EDICIÓN (solo visible en modo administrador)
+     ========================================================= */
+  #btn-flotante-editar{
+    position: fixed;
+    bottom: 18px;
+    right: 18px;
+    z-index: 999;
+    background: var(--color-primario);
+    color:#fff;
+    border:none;
+    padding: 14px 18px;
+    border-radius: 999px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+    font-weight:700;
+    cursor:pointer;
+    font-size: 14px;
+  }
+
+  #panel-admin{
+    display:none;
+    max-width: 960px;
+    margin: 20px auto;
+    padding: 20px;
+    background: #fff;
+    border: 2px dashed var(--color-acento);
+    border-radius: var(--radio);
+  }
+  #panel-admin.activo{ display:block; }
+  #panel-admin h2{ color: var(--color-primario); }
+  #panel-admin .bloque{
+    background: var(--color-fondo);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 18px;
+  }
+  #panel-admin label{
+    display:block;
+    font-size: 13px;
+    font-weight: 700;
+    margin: 10px 0 4px;
+    color: var(--color-texto);
+  }
+  #panel-admin input, #panel-admin textarea, #panel-admin select{
+    width:100%;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid #cbd5da;
+    font-size: 14px;
+    font-family: inherit;
+  }
+  #panel-admin textarea{ resize: vertical; min-height: 60px; }
+
+  .lista-admin-productos{ display:flex; flex-direction:column; gap: 10px; }
+  .item-admin-producto{
+    display:flex;
+    align-items:center;
+    gap: 12px;
+    background: #fff;
+    border-radius: 10px;
+    padding: 10px 12px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+  }
+  .item-admin-producto .info{ flex-grow:1; }
+  .item-admin-producto .info b{ display:block; font-size: 14px; }
+  .item-admin-producto .info span{ font-size: 12px; color: var(--color-texto-suave); }
+  .item-admin-producto .acciones{ display:flex; gap:6px; flex-wrap: wrap; }
+
+  .barra-botones-admin{
+    display:flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  .mensaje{
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    margin-top: 10px;
+    display:none;
+  }
+  .mensaje.ok{ background:#DCFCE7; color:#166534; display:block; }
+  .mensaje.error{ background:#FEE2E2; color:#991B1B; display:block; }
+
+  .instructivo{
+    background: #EAF4FB;
+    border-left: 4px solid var(--color-acento);
+    padding: 14px 16px;
+    border-radius: 10px;
+    font-size: 14px;
+    margin-bottom: 18px;
+  }
+  .instructivo ol{ margin: 8px 0 0 18px; padding:0; }
+  .instructivo li{ margin-bottom: 6px; }
+
+  /* ===== Modal para agregar/editar producto ===== */
+  .modal-fondo{
+    display:none;
+    position: fixed;
+    inset:0;
+    background: rgba(11,79,108,0.45);
+    z-index: 1000;
+    align-items:center;
+    justify-content:center;
+    padding: 16px;
+  }
+  .modal-fondo.activo{ display:flex; }
+  .modal-caja{
+    background:#fff;
+    border-radius: var(--radio);
+    padding: 22px;
+    max-width: 480px;
+    width:100%;
+    max-height: 90vh;
+    overflow-y:auto;
+  }
+  .modal-caja h3{ margin-top:0; color: var(--color-primario); }
+
+  input[type="file"]{ font-size: 13px; }
+</style>
+</head>
+<body>
+
+<!-- =============== VISTA PÚBLICA =============== -->
+<header class="hero">
+  <div class="logo-emoji" id="v-emoji">🏢</div>
+  <h1 id="v-nombre">Santa Marta Inmobiliaria</h1>
+  <p class="eslogan" id="v-eslogan">Vive frente al mar, vive en Santa Marta</p>
+</header>
+
+<section class="sobre">
+  <p id="v-descripcion">Venta de proyectos, apartamentos y cabañas en primera, segunda y tercera línea de mar y naturaleza en Santa Marta.</p>
+</section>
+
+<section class="catalogo">
+  <h2>Nuestros proyectos</h2>
+  <div class="grid-productos" id="grid-productos">
+      <div class="tarjeta">
+        <div class="img-producto">🏖️</div>
+        <span class="categoria">Primera línea</span>
+        <h3>Apartamento Primera Línea de Mar</h3>
+        <div class="precio">$2.500.000.000</div>
+        <p class="desc">Vista directa al mar, acabados de lujo, 3 habitaciones.</p>
+        <a class="btn btn-whatsapp" target="_blank" rel="noopener" href="https://wa.me/573146298632?text=%C2%A1Hola!%20Quiero%20pedir%3A%20Apartamento%20Primera%20L%C3%ADnea%20de%20Mar">💬 Pedir por WhatsApp</a>
+      </div>
+      <div class="tarjeta">
+        <div class="img-producto">🏙️</div>
+        <span class="categoria">Segunda línea</span>
+        <h3>Apartamento Segunda Línea</h3>
+        <div class="precio">Precio a consultar</div>
+        <p class="desc">Cerca de la playa, amplios balcones y zonas comunes.</p>
+        <a class="btn btn-whatsapp" target="_blank" rel="noopener" href="https://wa.me/573146298632?text=%C2%A1Hola!%20Quiero%20pedir%3A%20Apartamento%20Segunda%20L%C3%ADnea">💬 Pedir por WhatsApp</a>
+      </div>
+      <div class="tarjeta">
+        <div class="img-producto">🌿</div>
+        <span class="categoria">Naturaleza</span>
+        <h3>Cabaña en la Naturaleza</h3>
+        <div class="precio">Precio a consultar</div>
+        <p class="desc">Rodeada de naturaleza, ideal para descanso, cerca de ríos y montañas.</p>
+        <a class="btn btn-whatsapp" target="_blank" rel="noopener" href="https://wa.me/573146298632?text=%C2%A1Hola!%20Quiero%20pedir%3A%20Caba%C3%B1a%20en%20la%20Naturaleza">💬 Pedir por WhatsApp</a>
+      </div>
+      <div class="tarjeta">
+        <div class="img-producto">🏠</div>
+        
+        <h3>cabañas</h3>
+        <div class="precio">paradaise cierra nevada</div>
+        <p class="desc"></p>
+        <a class="btn btn-whatsapp" target="_blank" rel="noopener" href="https://wa.me/573146298632?text=%C2%A1Hola!%20Quiero%20pedir%3A%20caba%C3%B1as">💬 Pedir por WhatsApp</a>
+      </div></div>
+</section>
+
+<section class="contacto">
+  <h2>Contáctanos</h2>
+  <p id="v-ciudad-txt">Santa Marta</p>
+  <div class="fila-contacto" id="fila-contacto"><a class="btn btn-whatsapp" target="_blank" rel="noopener" href="https://wa.me/573146298632?text=%C2%A1Hola!%20Quiero%20m%C3%A1s%20informaci%C3%B3n%20sobre%20Santa%20Marta%20Inmobiliaria">💬 WhatsApp</a><a class="btn btn-secundario" href="mailto:santamartainmobiliaria@gmail.com">✉️ Correo</a></div>
+</section>
+
+<footer>
+  © <span id="v-anio">2026</span> <span id="v-nombre-footer">Santa Marta Inmobiliaria</span> · Todos los derechos reservados
+</footer>
+
+<!-- =============== BOTÓN FLOTANTE DE EDICIÓN =============== -->
+
+
+<!-- =============== PANEL DE ADMINISTRACIÓN =============== -->
+
+
+<!-- =============== MODAL PRODUCTO =============== -->
+
+
+
+
+
+</body></html>
